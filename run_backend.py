@@ -1,0 +1,13 @@
+#!/usr/bin/env python3
+"""Start the FastAPI backend server."""
+
+import uvicorn
+from config.settings import settings
+
+if __name__ == "__main__":
+    uvicorn.run(
+        "backend.main:app",
+        host=settings.api_host,
+        port=settings.api_port,
+        reload=settings.is_development,
+    )
